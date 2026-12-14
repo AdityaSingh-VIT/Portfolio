@@ -65,30 +65,14 @@
     });
   });
 
-  /* 3. Interactive packet-network canvas + water-ripple & meteor wake */
+  /* 3. Interactive packet-network canvas reacting to crosshair */
   const canvas = document.getElementById('net-canvas');
   if (canvas && !prefersReduced) {
     const ctx = canvas.getContext('2d');
     let width = 0;
     let height = 0;
     const nodes = [];
-    const ripples = [];
-    const wakeTrail = [];
-    let lastRippleX = currentX;
-    let lastRippleY = currentY;
     const nodeCount = Math.min(48, Math.max(22, Math.floor(window.innerWidth / 32)));
-
-    const spawnRipple = (x, y, maxR = 54, strength = 0.55) => {
-      if (ripples.length >= 28) ripples.shift();
-      ripples.push({ x, y, r: 6, maxR, strength });
-    };
-
-    if (finePointer) {
-      window.addEventListener('pointerdown', (e) => {
-        spawnRipple(e.clientX, e.clientY, 85, 0.8);
-        spawnRipple(e.clientX, e.clientY, 50, 0.55);
-      }, { passive: true });
-    }
 
     const resize = () => {
       width = canvas.width = window.innerWidth;
@@ -109,62 +93,6 @@
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-
-      if (pointerActive && finePointer) {
-        wakeTrail.push({ x: currentX, y: currentY });
-        if (wakeTrail.length > 16) wakeTrail.shift();
-
-        const moveDist = Math.hypot(currentX - lastRippleX, currentY - lastRippleY);
-        if (moveDist >= 18) {
-          const speedBoost = Math.min(34, moveDist * 0.55);
-          spawnRipple(currentX, currentY, 44 + speedBoost, Math.min(0.68, 0.36 + moveDist * 0.008));
-          lastRippleX = currentX;
-          lastRippleY = currentY;
-        }
-      } else if (wakeTrail.length > 0) {
-        wakeTrail.shift();
-      }
-
-      /* Draw meteor wake ribbon behind gliding orb */
-      if (wakeTrail.length > 2) {
-        for (let i = 1; i < wakeTrail.length; i += 1) {
-          const p0 = wakeTrail[i - 1];
-          const p1 = wakeTrail[i];
-          const progress = i / wakeTrail.length;
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = `rgba(0, 245, 212, ${(progress * 0.48).toFixed(3)})`;
-          ctx.lineWidth = progress * 4.2;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-        }
-      }
-
-      /* Draw expanding concentric water-surface ripples */
-      for (let i = ripples.length - 1; i >= 0; i -= 1) {
-        const rp = ripples[i];
-        rp.r += 1.35;
-        const life = 1 - rp.r / rp.maxR;
-        if (life <= 0) {
-          ripples.splice(i, 1);
-          continue;
-        }
-
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(0, 245, 212, ${(life * rp.strength).toFixed(3)})`;
-        ctx.lineWidth = 1.6 * life + 0.4;
-        ctx.stroke();
-
-        if (rp.r > 14) {
-          ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.r - 8, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(life * rp.strength * 0.55).toFixed(3)})`;
-          ctx.lineWidth = 1.1 * life + 0.3;
-          ctx.stroke();
-        }
-      }
 
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];
