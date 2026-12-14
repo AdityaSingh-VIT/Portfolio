@@ -104,7 +104,7 @@
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.62)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j += 1) {
@@ -112,12 +112,12 @@
           const dx = n.x - m.x;
           const dy = n.y - m.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 130) {
+          if (dist < 145) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 130) * 0.14})`;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 145) * 0.28})`;
+            ctx.lineWidth = 1.05;
             ctx.stroke();
           }
         }
@@ -126,12 +126,12 @@
           const cdx = n.x - currentX;
           const cdy = n.y - currentY;
           const cdist = Math.hypot(cdx, cdy);
-          if (cdist < 175) {
+          if (cdist < 220) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(currentX, currentY);
-            ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - cdist / 175) * 0.32})`;
-            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - cdist / 220) * 0.72})`;
+            ctx.lineWidth = 1.5;
             ctx.stroke();
           }
         }
