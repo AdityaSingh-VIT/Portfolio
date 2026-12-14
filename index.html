@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Singh — Cyber Security, Digital Forensics &amp; C++ Systems</title>
+  <meta name="description" content="Interactive portfolio of Aditya Singh — B.Tech CSE (Cyber Security &amp; Digital Forensics) student building multithreaded C++ systems, packet analyzers, and Blue Team tooling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Cursor-following spotlight, crosshair HUD, and network canvas -->
+  <canvas id="net-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-spotlight" aria-hidden="true"></div>
+  <div id="crosshair-x" aria-hidden="true"></div>
+  <div id="crosshair-y" aria-hidden="true"></div>
+  <div id="crosshair-reticle" aria-hidden="true">
+    <span class="reticle-ring"></span>
+    <span id="reticle-coords" class="mono">X:0000 Y:0000</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand mono">
+        <span class="status-dot"></span>
+        <span>aditya<span class="accent">@vit</span>:~$</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="copy-email-btn" class="btn-ghost mono" type="button" title="Copy email address">
+          Copy Email
+        </button>
+        <a href="https://github.com/AdityaSingh-VIT" target="_blank" rel="noopener noreferrer" class="btn-primary mono">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow mono">
+            <span class="status-dot"></span>
+            BLUE TEAM // C++ SYSTEMS // VIT '27
+          </div>
+          <h1>Aditya Singh</h1>
+          <p class="hero-role">
+            CSE (Cyber Security &amp; Digital Forensics) &mdash;
+            <span id="typed-role" class="accent mono">Multithreaded C++ Systems</span><span class="caret" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-summary">
+            Building high-performance, multithreaded systems and automated security-analysis tools in C++.
+            Focused on live network packet inspection, intrusion detection, secure coding, and scalable system architecture.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">Explore Projects</a>
+            <a href="#certifications" class="btn-outline">Verified Credentials</a>
+            <a href="https://www.linkedin.com/in/aditya-singh-vit-27-blueteam/" target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Console -->
+        <div class="terminal-card glow-card" data-tilt>
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="mono terminal-title">telemetry://aditya-shell</span>
+          </div>
+          <div id="terminal-output" class="terminal-body mono" aria-live="polite">
+            <div class="t-line"><span class="t-prompt">aditya@kali:~$</span> ./inspect --profile</div>
+            <div class="t-muted">[OK] Degree: B.Tech CSE (Cyber Security &amp; Digital Forensics)</div>
+            <div class="t-muted">[OK] Core: C++, libpcap, Raw Sockets, Multithreading, AWS</div>
+            <div class="t-accent">[READY] Select a command below or type &quot;help&quot;:</div>
+          </div>
+          <div class="terminal-chips">
+            <button class="chip mono" type="button" data-cmd="whoami">whoami</button>
+            <button class="chip mono" type="button" data-cmd="projects">projects</button>
+            <button class="chip mono" type="button" data-cmd="skills">skills</button>
+            <button class="chip mono" type="button" data-cmd="certs">certs</button>
+            <button class="chip mono" type="button" data-cmd="clear">clear</button>
+          </div>
+          <form id="terminal-form" class="terminal-input-row">
+            <span class="t-prompt mono">&gt;</span>
+            <input id="terminal-input" class="mono" type="text" placeholder="type command (whoami, projects, skills, certs, contact)..." autocomplete="off" aria-label="Interactive terminal command input" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // About & Education -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <span class="section-tag mono">01 // PROFILE &amp; EDUCATION</span>
+        <h2>About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <article class="panel glow-card" data-tilt>
+          <h3>Engineering Focus</h3>
+          <p>
+            Computer Science &amp; Engineering student specializing in <strong>Cyber Security &amp; Digital Forensics</strong>,
+            with hands-on experience building multithreaded, high-performance systems and automated security-analysis tools in C++.
+            Strong foundation in network protocols, secure coding, and scalable system design, with a track record of shipping working,
+            well-documented projects.
+          </p>
+          <div class="pill-row">
+            <span class="pill mono">Multithreaded C++</span>
+            <span class="pill mono">Packet Forensics</span>
+            <span class="pill mono">Intrusion Detection</span>
+            <span class="pill mono">Secure Coding</span>
+          </div>
+        </article>
+
+        <article class="panel glow-card" data-tilt>
+          <div class="edu-top">
+            <div>
+              <span class="mono edu-years">2023 &ndash; 2027</span>
+              <h3>Vellore Institute of Technology</h3>
+              <p class="edu-degree">B.Tech in Computer Science &amp; Engineering (Cyber Security &amp; Digital Forensics)</p>
+            </div>
+            <span class="cgpa-badge mono">CGPA 7.65 / 10.0</span>
+          </div>
+          <p class="edu-label mono">RELEVANT COURSEWORK</p>
+          <div class="pill-row">
+            <span class="pill">Blue Team</span>
+            <span class="pill">Cryptography</span>
+            <span class="pill">Network Security</span>
+            <span class="pill">Secure Coding</span>
+            <span class="pill">Digital Forensics</span>
+            <span class="pill">Data Structures &amp; Algorithms</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 // Featured Projects -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="section-tag mono">02 // SYSTEMS &amp; DEPLOYMENTS</span>
+        <h2>Featured Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card glow-card" data-tilt>
+          <div class="project-top">
+            <span class="project-badge mono">MULTI-AGENT C++</span>
+            <a href="https://github.com/AdityaSingh-VIT/Crew-AI" target="_blank" rel="noopener noreferrer" class="card-link mono">
+              View on Render ↗
+            </a>
+          </div>
+          <h3>Crew AI: Multi-Agent Software Orchestration Engine</h3>
+          <ul class="bullet-list">
+            <li>Architected a high-performance, multithreaded orchestration engine in C++ implementing hierarchical task delegation across sub-agents via the Groq REST API.</li>
+            <li>Built asynchronous worker threads and non-blocking JSON pipelines (<code>nlohmann/json</code>) to run Frontend, Backend, and Integration sub-agents concurrently.</li>
+            <li>Automated modular code generation from natural-language prompts, streamlining multi-step software assembly cycles end-to-end.</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill mono">C++</span>
+            <span class="pill mono">libcurl</span>
+            <span class="pill mono">Multithreading</span>
+            <span class="pill mono">nlohmann/json</span>
+            <span class="pill mono">Groq API</span>
+          </div>
+        </article>
+
+        <article class="project-card glow-card" data-tilt>
+          <div class="project-top">
+            <span class="project-badge mono">REAL-TIME IDS</span>
+            <a href="https://github.com/AdityaSingh-VIT?tab=repositories" target="_blank" rel="noopener noreferrer" class="card-link mono">
+              Repositories ↗
+            </a>
+          </div>
+          <h3>High-Performance Network Packet Analyzer &amp; IDS</h3>
+          <ul class="bullet-list">
+            <li>Engineered a custom network packet analyzer capturing live TCP/IP traffic at the driver level using <code>libpcap</code>.</li>
+            <li>Implemented manual Ethernet, IP, and TCP/UDP header parsing with bitwise operations to minimize latency and prevent frame drops under high throughput.</li>
+            <li>Designed threshold-based anomaly detection logic to flag SYN-flood patterns and unauthorized port scans in real time.</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill mono">C++</span>
+            <span class="pill mono">libpcap</span>
+            <span class="pill mono">Raw Sockets</span>
+            <span class="pill mono">Multithreading</span>
+            <span class="pill mono">Bitwise Ops</span>
+          </div>
+        </article>
+
+        <article class="project-card glow-card" data-tilt>
+          <div class="project-top">
+            <span class="project-badge mono">WEB DEPLOYMENT</span>
+            <a href="https://desidelightnew.netlify.app/" target="_blank" rel="noopener noreferrer" class="card-link mono">
+              Live Demo ↗
+            </a>
+          </div>
+          <h3>Desi Delight Restaurant Web Application</h3>
+          <ul class="bullet-list">
+            <li>Designed and developed a responsive, feature-rich web application for a restaurant platform with an intuitive, mobile-friendly UI.</li>
+            <li>Built dynamic menus and optimized front-end components to deliver a smooth, engaging user experience across devices.</li>
+            <li>Deployed via Netlify with optimized asset delivery, achieving fast load times and high availability.</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill mono">HTML5</span>
+            <span class="pill mono">CSS3</span>
+            <span class="pill mono">Netlify</span>
+            <span class="pill mono">Responsive UI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 // Interactive Technical Arsenal -->
+    <section id="arsenal" class="section">
+      <div class="section-head">
+        <span class="section-tag mono">03 // INTERACTIVE CAPABILITY MATRIX</span>
+        <h2>Technical Arsenal</h2>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
+        <button class="filter-btn active mono" type="button" data-filter="all">All</button>
+        <button class="filter-btn mono" type="button" data-filter="languages">Languages</button>
+        <button class="filter-btn mono" type="button" data-filter="security">Security &amp; Libraries</button>
+        <button class="filter-btn mono" type="button" data-filter="cloud">AWS &amp; OS</button>
+        <button class="filter-btn mono" type="button" data-filter="systems">Networking &amp; Systems</button>
+      </div>
+
+      <div id="arsenal-grid" class="arsenal-grid">
+        <div class="skill-card glow-card" data-category="languages" data-tilt>
+          <span class="skill-cat mono">LANGUAGE</span>
+          <h4>C++</h4>
+          <p>Multithreaded engines, raw sockets, bitwise header parsing, high-throughput pipelines.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="languages" data-tilt>
+          <span class="skill-cat mono">LANGUAGE</span>
+          <h4>SQL</h4>
+          <p>Relational schemas, query optimization, and DBMS fundamentals.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="languages" data-tilt>
+          <span class="skill-cat mono">FRONTEND</span>
+          <h4>HTML / CSS / JavaScript</h4>
+          <p>Responsive, mobile-first interfaces and interactive client behavior.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="security" data-tilt>
+          <span class="skill-cat mono">FORENSICS</span>
+          <h4>Wireshark &amp; tcpdump</h4>
+          <p>Deep packet inspection, traffic capture, and live protocol diagnostics.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="security" data-tilt>
+          <span class="skill-cat mono">SECURITY</span>
+          <h4>Nmap &amp; Burp Suite</h4>
+          <p>Network reconnaissance, port auditing, and web request interception.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="security" data-tilt>
+          <span class="skill-cat mono">C++ LIBRARIES</span>
+          <h4>libpcap, libcurl &amp; nlohmann/json</h4>
+          <p>Driver-level packet sniffing, async REST orchestration, and JSON pipelines.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="security" data-tilt>
+          <span class="skill-cat mono">APIS &amp; AUTH</span>
+          <h4>REST API, JWT, Git &amp; GitHub</h4>
+          <p>Token-based auth, service integration, and collaborative version control.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="cloud" data-tilt>
+          <span class="skill-cat mono">CLOUD // AWS</span>
+          <h4>EC2, IAM, S3, EKS, ECS, Fargate</h4>
+          <p>Plus ECR, Snowball, and Elastic Beanstalk for compute, containers &amp; identity.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="cloud" data-tilt>
+          <span class="skill-cat mono">OPERATING SYSTEMS</span>
+          <h4>Linux &amp; Windows</h4>
+          <p>Security tooling, socket programming, and cross-platform diagnostics.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="systems" data-tilt>
+          <span class="skill-cat mono">PROTOCOLS</span>
+          <h4>TCP, UDP, BGP, OSI, CIDR &amp; Subnet</h4>
+          <p>Packet framing, routing foundations, and network segmentation.</p>
+        </div>
+        <div class="skill-card glow-card" data-category="systems" data-tilt>
+          <span class="skill-cat mono">ARCHITECTURE</span>
+          <h4>Multithreading, Raw Sockets &amp; Bitwise Ops</h4>
+          <p>Concurrency, low-level I/O, OOPS, DBMS, and real-time intrusion detection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // Verified Certifications -->
+    <section id="certifications" class="section">
+      <div class="section-head">
+        <span class="section-tag mono">04 // CREDENTIALS &amp; BADGES</span>
+        <h2>Verified Certifications</h2>
+      </div>
+
+      <div class="certs-grid">
+        <a class="cert-card glow-card" data-tilt href="https://courses.adroitprolearn.skillsnetwork.site/certificates/e92b39f32b3c4cd1b0ba9f39ec044754" target="_blank" rel="noopener noreferrer">
+          <div class="cert-top">
+            <span class="issuer mono">IBM</span>
+            <span class="verify mono">VERIFY CREDENTIAL ↗</span>
+          </div>
+          <h3>Generative AI Fundamentals</h3>
+          <p>IBM Skills Network &bull; Verified Digital Certificate</p>
+        </a>
+
+        <a class="cert-card glow-card" data-tilt href="https://www.credly.com/badges/15ecbdb3-3375-4b64-9302-12e5798ca446/public_url" target="_blank" rel="noopener noreferrer">
+          <div class="cert-top">
+            <span class="issuer mono">GOOGLE</span>
+            <span class="verify mono">VERIFY CREDLY ↗</span>
+          </div>
+          <h3>Google IT Support Professional Certificate</h3>
+          <p>Google via Credly &bull; Verified Professional Badge</p>
+        </a>
+
+        <a class="cert-card glow-card" data-tilt href="https://www.coursera.org/account/accomplishments/verify/4BK9GL47ZM9G" target="_blank" rel="noopener noreferrer">
+          <div class="cert-top">
+            <span class="issuer mono">COURSERA</span>
+            <span class="verify mono">VERIFY CERT ↗</span>
+          </div>
+          <h3>Computer Networking (Bits and Bytes)</h3>
+          <p>Coursera &bull; TCP/IP, DNS, Routing &amp; OSI Fundamentals</p>
+        </a>
+
+        <a class="cert-card glow-card" data-tilt href="https://drive.google.com/file/d/1wkiWqq9d8IeCNsSoZAl5OuGMLK0rul9Y/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <div class="cert-top">
+            <span class="issuer mono">NPTEL</span>
+            <span class="verify mono">VIEW CERT ↗</span>
+          </div>
+          <h3>Entrepreneurship</h3>
+          <p>NPTEL &bull; Verified Course Completion Certificate</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 05 // Contact -->
+    <section id="contact" class="section">
+      <div class="contact-banner glow-card" data-tilt>
+        <div>
+          <span class="section-tag mono">05 // CONNECT</span>
+          <h2>Let&rsquo;s Build Secure, High-Performance Systems</h2>
+          <p>Open to Cyber Security, Blue Team, and C++ Systems Engineering opportunities.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:adityasingh.werken@gmail.com" class="btn-primary">adityasingh.werken@gmail.com</a>
+          <a href="https://www.linkedin.com/in/aditya-singh-vit-27-blueteam/" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn ↗</a>
+          <a href="https://github.com/AdityaSingh-VIT" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="mono">&copy; 2026 Aditya Singh. All rights reserved.</span>
+      <a href="https://github.com/AdityaSingh-VIT/AdityaSingh-VIT" target="_blank" rel="noopener noreferrer" class="mono">
+        Profile README ↗
+      </a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite">Email copied to clipboard</div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
