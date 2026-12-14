@@ -766,10 +766,11 @@ body.has-pointer #crosshair-reticle {
 
 .footer-inner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
   font-size: 0.8rem;
   color: var(--muted);
 }
